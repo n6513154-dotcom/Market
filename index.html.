@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARKET — маркетплейс</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
+header{background:#171923;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:bold;color:#65d6a0}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{text-align:center;padding:45px 15px;background:#202b40;color:white}
+.hero h1{font-size:34px}
+.hero p{color:#d4dbea}
+.search{padding:13px;width:85%;max-width:450px;border:0;border-radius:8px}
+button{background:#16a875;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+main{padding:25px 5%}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{background:white;color:#222;border:1px solid #ddd}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.card{background:white;padding:14px;border-radius:12px;box-shadow:0 2px 8px #0001}
+.photo{height:115px;background:#edf0f5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.price{font-weight:bold;color:#119568;font-size:19px}
+footer{text-align:center;padding:25px;background:#171923;color:white;margin-top:35px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MARKET</div>
+<nav>
+<a href="#">Головна</a>
+<a href="#products">Каталог</a>
+<a href="#about">Про нас</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Ласкаво просимо до MARKET</h1>
+<p>Знаходь товари та відкривай нові магазини</p>
+<input class="search" id="search" placeholder="Що шукаємо?">
+</section>
+
+<main>
+<h2>Категорії</h2>
+<div class="categories">
+<button onclick="filter('Усі')">Усі</button>
+<button onclick="filter('Техніка')">Техніка</button>
+<button onclick="filter('Одяг')">Одяг</button>
+<button onclick="filter('Дім')">Для дому</button>
+<button onclick="filter('Аксесуари')">Аксесуари</button>
+</div>
+
+<h2 id="products">Популярні товари</h2>
+<div class="products" id="list"></div>
+</main>
+
+<footer id="about">
+<h3>MARKET</h3>
+<p>Майданчик для покупців і продавців</p>
+<p>© 2026 MARKET</p>
+</footer>
+
+<script>
+const products=[
+{name:"Смартфон",price:"5 999 грн",cat:"Техніка",icon:"📱"},
+{name:"Навушники",price:"899 грн",cat:"Техніка",icon:"🎧"},
+{name:"Футболка",price:"450 грн",cat:"Одяг",icon:"👕"},
+{name:"Кросівки",price:"1 500 грн",cat:"Одяг",icon:"👟"},
+{name:"Лампа",price:"350 грн",cat:"Дім",icon:"💡"},
+{name:"Рюкзак",price:"750 грн",cat:"Аксесуари",icon:"🎒"}
+];
+let category="Усі";
+function show(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("list").innerHTML=products
+.filter(p=>(category==="Усі"||p.cat===category)&&p.name.toLowerCase().includes(q))
+.map(p=>`<div class="card"><div class="photo">${p.icon}</div><h3>${p.name}</h3><p>${p.cat}</p><div class="price">${p.price}</div></div>`).join("");
+}
+function filter(c){category=c;show()}
+document.getElementById("search").addEventListener("input",show);
+show();
+</script>
+</body>
+</html>
