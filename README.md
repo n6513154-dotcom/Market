@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -7,259 +6,60 @@
 <meta name="theme-color" content="#101827">
 <title>MARKET HUB — маркетплейс України</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#202938}
-header{background:#101827;color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:900;color:#50dda1}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-button{border:0;border-radius:9px;padding:12px 16px;background:#13a878;color:white;font-weight:bold;cursor:pointer}
-button:hover{opacity:.88}
-.hero{padding:55px 15px;text-align:center;color:white;background:linear-gradient(120deg,#101827,#304b6e)}
-.hero h1{font-size:clamp(27px,6vw,43px);margin:0 0 12px}
-.hero p{color:#d9e3f1}
-.search{width:90%;max-width:550px;padding:16px;border:0;border-radius:12px;font-size:16px}
-main{max-width:1200px;margin:auto;padding:22px 15px}
-h2{font-size:23px}
-.categories{display:flex;gap:9px;flex-wrap:wrap}
-.categories button{background:white;color:#253047;border:1px solid #ddd}
-.categories button.active{background:#13a878;color:white}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:15px}
-.card{background:white;border-radius:14px;padding:13px;box-shadow:0 3px 12px #0000000b}
-.photo{height:130px;border-radius:10px;background:#edf1f6;display:flex;align-items:center;justify-content:center;font-size:52px}
-.card h3{font-size:16px;margin:12px 0 5px}
-.card small{color:#777}
-.price{font-size:20px;font-weight:bold;color:#10976b;margin:10px 0}
-.card-actions{display:flex;gap:7px}
-.card-actions button{flex:1;padding:10px 5px}
-.favorite{background:#f0f2f6;color:#d94b62}
-.panel{background:white;padding:20px;border-radius:14px;margin-top:25px}
-input,textarea,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #d8dce5;border-radius:9px;font-size:15px}
-textarea{min-height:80px}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #eee}
-footer{margin-top:40px;padding:30px 15px;text-align:center;background:#101827;color:white}
-.muted{color:#777;font-size:13px}
-.empty{text-align:center;color:#777;padding:25px}
-.stat{display:inline-block;background:#edf8f3;padding:10px 15px;border-radius:9px;margin:5px}
-@media(max-width:500px){header{justify-content:center}nav{justify-content:center}.hero{padding:40px 12px}}
+:root{--navy:#101827;--navy2:#172338;--green:#19c37d;--bg:#f3f5f8;--text:#172033;--muted:#718096;--line:#e5e9f0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:700}.top{background:var(--navy);color:white}.wrap{max-width:1200px;margin:auto;padding:0 18px}.bar{display:flex;align-items:center;gap:18px;padding:16px 0;flex-wrap:wrap}.logo{font-size:23px;font-weight:900;letter-spacing:-1px;color:white}.logo span{color:var(--green)}.search{display:flex;flex:1;min-width:220px}.search input{width:100%;padding:13px;border:0;border-radius:10px 0 0 10px;outline:none}.search button{background:var(--green);color:#062719;border-radius:0 10px 10px 0}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{background:#26354c;color:white}.nav button:hover{background:#344762}.hero{padding:38px 0 28px;color:white;background:linear-gradient(115deg,#101827,#203b53)}.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 12px}.hero p{color:#c9d5e4;max-width:620px;line-height:1.5}.hero .cta{background:var(--green);color:#09291d;margin-top:8px}.chips{display:flex;gap:9px;overflow:auto;padding:18px 0}.chips button{white-space:nowrap;background:white;border:1px solid var(--line);color:#344054}.chips button.active{background:var(--navy);color:white}.section{padding:20px 0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.section h2{margin:8px 0 16px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.photo{height:175px;background:#eef2f6;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.emoji{font-size:64px}.info{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.tag{font-size:12px;color:#65758b}.name{font-weight:700;line-height:1.35;min-height:38px}.price{font-size:21px;font-weight:900}.seller{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;margin-top:auto}.primary{background:var(--green);color:#08291d;flex:1}.secondary{background:#edf1f5;color:#263449}.danger{background:#fff0f0;color:#b42318}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin:16px 0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{padding:12px;border:1px solid #d9e0e8;border-radius:9px;width:100%;background:white}.field textarea{min-height:85px;resize:vertical}.hidden{display:none!important}.rowline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}.modal{position:fixed;inset:0;background:#07101dcc;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.modal.show{display:flex}.modalbox{background:white;border-radius:16px;max-width:650px;width:100%;max-height:90vh;overflow:auto;padding:20px}.modalhead{display:flex;justify-content:space-between;gap:10px}.close{background:#edf1f5}.footer{background:var(--navy);color:#cbd5e1;padding:28px 0;margin-top:40px}.notice{padding:13px;border-radius:10px;background:#fff8e6;color:#795600;font-size:13px;line-height:1.5}.empty{text-align:center;padding:35px;color:var(--muted)}@media(max-width:600px){.bar{gap:12px}.nav{width:100%}.nav button{flex:1}.photo{height:150px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.info{padding:10px}.name{font-size:14px}.price{font-size:18px}.actions button{padding:10px 8px;font-size:12px}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">MARKET HUB</div>
-<nav>
-<a href="#">Головна</a>
-<a href="#catalog">Каталог</a>
-<a href="#seller">Продавцям</a>
-<a href="#cart">Кошик 🛒</a>
-</nav>
-</header>
-
-<section class="hero">
-<h1>Твій простір покупок</h1>
-<p>Знаходь цікаві товари в одному місці</p>
-<input class="search" id="search" placeholder="🔎 Що бажаєш знайти?">
-</section>
-
-<main>
-<h2>Категорії</h2>
-<div class="categories" id="categories">
-<button class="active" onclick="setCategory('Усі',this)">Усі товари</button>
-<button onclick="setCategory('Техніка',this)">📱 Техніка</button>
-<button onclick="setCategory('Одяг',this)">👕 Одяг</button>
-<button onclick="setCategory('Взуття',this)">👟 Взуття</button>
-<button onclick="setCategory('Дім',this)">🏠 Для дому</button>
-<button onclick="setCategory('Аксесуари',this)">🎒 Аксесуари</button>
-</div>
-
-<div class="toolbar">
-<h2 id="catalog">Популярні товари</h2>
-<select id="sort" style="width:auto">
-<option value="default">За замовчуванням</option>
-<option value="cheap">Спочатку дешевші</option>
-<option value="expensive">Спочатку дорожчі</option>
-</select>
-</div>
-
-<div class="products" id="products"></div>
-
-<section class="panel" id="favorites">
-<h2>❤️ Обрані товари</h2>
-<div id="favoriteList" class="empty">Тут будуть твої обрані товари</div>
-</section>
-
-<section class="panel" id="cart">
-<h2>🛒 Кошик</h2>
-<div id="cartItems" class="empty">Кошик порожній</div>
-<h3 id="total">Разом: 0 грн</h3>
-<button onclick="checkout()">Перейти до оформлення</button>
-<p id="checkoutMessage" class="muted"></p>
-</section>
-
-<section class="panel" id="seller">
-<h2>🏪 Додавання товару</h2>
-<p class="muted">Демонстраційна форма продавця. Товари зберігаються у браузері цього пристрою.</p>
-<label>Назва товару</label>
-<input id="productName" placeholder="Назва товару">
-<label>Ціна (грн)</label>
-<input id="productPrice" type="number" min="1" placeholder="Наприклад 1200">
-<label>Категорія</label>
-<select id="productCategory">
-<option>Техніка</option>
-<option>Одяг</option>
-<option>Взуття</option>
-<option>Дім</option>
-<option>Аксесуари</option>
-</select>
-<label>Опис товару</label>
-<textarea id="productDescription" placeholder="Короткий опис"></textarea>
-<button onclick="addProduct()">Додати товар</button>
-<p id="sellerMessage"></p>
-</section>
-
-<section class="panel">
-<h2>Про MARKET HUB</h2>
-<p>MARKET HUB — демонстраційний майданчик для пошуку товарів і знайомства з продавцями.</p>
-<div class="stat">🛍️ Каталог товарів</div>
-<div class="stat">🔎 Зручний пошук</div>
-<div class="stat">❤️ Обране</div>
-</section>
+<header class="top"><div class="wrap">
+ <div class="bar"><div class="logo">MARKET <span>HUB</span></div>
+  <div class="search"><input id="search" placeholder="Знайти товар або магазин..."><button onclick="render()">Знайти</button></div>
+  <nav class="nav"><button onclick="showSection('catalog')">Каталог</button><button onclick="showSection('seller')">Мій магазин</button><button onclick="showSection('cart')">Кошик <span id="cartCount">0</span></button></nav>
+ </div></div></header>
+<section class="hero"><div class="wrap"><h1>Знаходь. Купуй. Продавай.</h1><p>MARKET HUB — місце, де покупці знаходять товари, а продавці розвивають власні магазини.</p><button class="cta" onclick="showSection('seller')">Відкрити магазин безкоштовно</button></div></section>
+<main class="wrap">
+ <div class="chips" id="categories"></div>
+ <section class="section" id="catalog"><div class="section-head"><h2>Популярні товари</h2><select id="sort" onchange="render()" style="padding:10px;border:1px solid var(--line);border-radius:9px"><option value="default">Спочатку популярні</option><option value="cheap">Спочатку дешевші</option><option value="expensive">Спочатку дорожчі</option></select></div><div class="grid" id="products"></div></section>
+ <section class="section hidden" id="seller"><h2>Кабінет продавця</h2>
+  <div class="panel"><h3>1. Створи свій магазин</h3><div class="formgrid"><div class="field"><label>Назва магазину</label><input id="storeName" placeholder="Наприклад, Tech World"></div><div class="field"><label>Ім'я продавця</label><input id="sellerName" placeholder="Як до тебе звертатися"></div><div class="field"><label>Контакт (телефон або Telegram)</label><input id="sellerContact" placeholder="@username або номер"></div></div><p><button class="primary" onclick="saveStore()">Зберегти магазин</button></p><div id="storeStatus" class="muted"></div></div>
+  <div class="panel"><h3>2. Додай товар</h3><div class="formgrid"><div class="field"><label>Назва товару</label><input id="pName" placeholder="Назва"></div><div class="field"><label>Ціна, грн</label><input id="pPrice" type="number" min="1" placeholder="1000"></div><div class="field"><label>Категорія</label><select id="pCategory"><option>Техніка</option><option>Одяг</option><option>Взуття</option><option>Дім</option><option>Аксесуари</option><option>Інше</option></select></div><div class="field"><label>Посилання на фото</label><input id="pImage" placeholder="https://..."></div><div class="field"><label>Короткий опис</label><textarea id="pDesc" placeholder="Опиши товар, стан і характеристики"></textarea></div></div><p><button class="primary" onclick="addProduct()">Опублікувати товар</button></p><p class="muted">Порада: додай пряме посилання на зображення, яке відкривається у браузері.</p></div>
+  <div class="panel"><h3>3. Мої товари</h3><div id="myProducts"></div></div>
+  <div class="notice">Демо-режим: дані зберігаються лише в цьому браузері на цьому пристрої. Для справжнього маркетплейсу з різними продавцями потрібні спільна база даних, облікові записи та серверні правила доступу.</div>
+ </section>
+ <section class="section hidden" id="cart"><h2>Кошик</h2><div class="panel" id="cartItems"></div><div class="panel"><h3>Оформлення замовлення</h3><div class="formgrid"><div class="field"><label>Ваше ім'я</label><input id="buyerName"></div><div class="field"><label>Телефон або Telegram</label><input id="buyerContact"></div><div class="field"><label>Місто та спосіб доставки</label><input id="buyerDelivery" placeholder="Місто, відділення або поштомат"></div></div><p><button class="primary" onclick="checkout()">Підтвердити замовлення</button></p><div id="checkoutStatus" class="muted"></div></div></section>
 </main>
-
-<footer>
-<h2 style="color:#50dda1">MARKET HUB</h2>
-<p>Твій простір покупок</p>
-<p>© 2026 MARKET HUB</p>
-</footer>
-
+<footer class="footer"><div class="wrap"><b>MARKET HUB</b><p>Твій простір для покупок і продажів.</p><small>Демо-версія маркетплейсу. Оплата та доставка поки не підключені.</small></div></footer>
+<div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modalhead"><h2 id="dName">Товар</h2><button class="close" onclick="closeModal()">✕</button></div><div id="detailContent"></div></div></div>
 <script>
 const starter=[
-{id:1,name:"Смартфон",price:5999,category:"Техніка",icon:"📱",description:"Смартфон"},
-{id:2,name:"Навушники",price:899,category:"Техніка",icon:"🎧",description:"Навушники"},
-{id:3,name:"Футболка",price:450,category:"Одяг",icon:"👕",description:"Футболка"},
-{id:4,name:"Кросівки",price:1500,category:"Взуття",icon:"👟",description:"Кросівки"},
-{id:5,name:"Настільна лампа",price:350,category:"Дім",icon:"💡",description:"Лампа"},
-{id:6,name:"Рюкзак",price:750,category:"Аксесуари",icon:"🎒",description:"Рюкзак"}
+{id:1,name:'Бездротові навушники',price:899,category:'Техніка',desc:'Зручні бездротові навушники для музики та дзвінків.',emoji:'🎧',seller:'MARKET HUB'},
+{id:2,name:'Смарт-годинник',price:1299,category:'Техніка',desc:'Смарт-годинник для щоденного використання.',emoji:'⌚',seller:'MARKET HUB'},
+{id:3,name:'Міський рюкзак',price:749,category:'Аксесуари',desc:'Практичний рюкзак для навчання та подорожей.',emoji:'🎒',seller:'MARKET HUB'},
+{id:4,name:'Настільна лампа',price:520,category:'Дім',desc:'Лампа для робочого столу.',emoji:'💡',seller:'MARKET HUB'},
+{id:5,name:'Кросівки',price:1599,category:'Взуття',desc:'Повсякденне взуття.',emoji:'👟',seller:'MARKET HUB'},
+{id:6,name:'Футболка',price:399,category:'Одяг',desc:'Базова футболка на кожен день.',emoji:'👕',seller:'MARKET HUB'}
 ];
-
-function read(key,fallback){
-try{return JSON.parse(localStorage.getItem(key))??fallback}
-catch(e){return fallback}
-}
-let products=read("mh_products",starter);
-let cart=read("mh_cart",[]);
-let favorites=read("mh_favorites",[]);
-let category="Усі";
-
-function persist(){
-localStorage.setItem("mh_products",JSON.stringify(products));
-localStorage.setItem("mh_cart",JSON.stringify(cart));
-localStorage.setItem("mh_favorites",JSON.stringify(favorites));
-}
-
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-function renderProducts(){
-let q=document.getElementById("search").value.toLowerCase();
-let sort=document.getElementById("sort").value;
-let list=products.filter(p=>
-(category==="Усі"||p.category===category)&&
-(p.name.toLowerCase().includes(q)||String(p.description||"").toLowerCase().includes(q))
-);
-if(sort==="cheap")list.sort((a,b)=>a.price-b.price);
-if(sort==="expensive")list.sort((a,b)=>b.price-a.price);
-
-document.getElementById("products").innerHTML=list.map(p=>`
-<article class="card">
-<div class="photo">${p.icon||"📦"}</div>
-<h3>${safe(p.name)}</h3>
-<small>${safe(p.category)}</small>
-<div class="price">${Number(p.price).toLocaleString("uk-UA")} грн</div>
-<div class="card-actions">
-<button onclick="addCart(${p.id})">У кошик</button>
-<button class="favorite" onclick="toggleFavorite(${p.id})">♡</button>
-</div>
-</article>`).join("")||'<div class="empty">Нічого не знайдено</div>';
-}
-
-function setCategory(c,btn){
-category=c;
-document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
-btn.classList.add("active");
-renderProducts();
-}
-
-function addCart(id){
-let p=products.find(x=>x.id===id);
-if(!p)return;
-cart.push(p);
-persist();
-renderCart();
-}
-
-function removeCart(i){
-cart.splice(i,1);
-persist();
-renderCart();
-}
-
-function renderCart(){
-document.getElementById("cartItems").innerHTML=cart.length?
-cart.map((p,i)=>`
-<div class="cart-item">
-<span>${safe(p.name)} — ${Number(p.price).toLocaleString("uk-UA")} грн</span>
-<button onclick="removeCart(${i})">Видалити</button>
-</div>`).join(""):"Кошик порожній";
-let total=cart.reduce((s,p)=>s+Number(p.price),0);
-document.getElementById("total").textContent="Разом: "+total.toLocaleString("uk-UA")+" грн";
-}
-
-function toggleFavorite(id){
-favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
-persist();
-renderFavorites();
-}
-
-function renderFavorites(){
-let list=products.filter(p=>favorites.includes(p.id));
-document.getElementById("favoriteList").innerHTML=list.length?
-list.map(p=>`<div class="cart-item"><span>${safe(p.name)} — ${p.price} грн</span><button onclick="toggleFavorite(${p.id})">Прибрати</button></div>`).join(""):"Тут будуть твої обрані товари";
-}
-
-function addProduct(){
-let name=document.getElementById("productName").value.trim();
-let price=Number(document.getElementById("productPrice").value);
-let cat=document.getElementById("productCategory").value;
-let description=document.getElementById("productDescription").value.trim();
-if(!name||!Number.isFinite(price)||price<=0){
-document.getElementById("sellerMessage").textContent="Введи назву та правильну ціну.";
-return;
-}
-products.push({id:Date.now(),name,price,category:cat,description,icon:"📦"});
-persist();
-renderProducts();
-document.getElementById("sellerMessage").textContent="Товар додано!";
-document.getElementById("productName").value="";
-document.getElementById("productPrice").value="";
-document.getElementById("productDescription").value="";
-}
-
-function checkout(){
-document.getElementById("checkoutMessage").textContent=
-"Це демонстраційний сайт. Реальне оформлення замовлень та оплата ще не підключені.";
-}
-
-document.getElementById("search").addEventListener("input",renderProducts);
-document.getElementById("sort").addEventListener("change",renderProducts);
-renderProducts();
-renderCart();
-renderFavorites();
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let products=get('mh_products',starter),cart=get('mh_cart',[]),store=get('mh_store',null),category='Усі';
+const cats=['Усі','Техніка','Одяг','Взуття','Дім','Аксесуари','Інше'];
+function persist(){localStorage.setItem('mh_products',JSON.stringify(products));localStorage.setItem('mh_cart',JSON.stringify(cart));localStorage.setItem('mh_store',JSON.stringify(store));}
+function money(n){return Number(n).toLocaleString('uk-UA')+' грн'}
+function showSection(id){['catalog','seller','cart'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='seller')renderMine();if(id==='cart')renderCart();window.scrollTo({top:0,behavior:'smooth'})}
+function initCats(){document.getElementById('categories').innerHTML=cats.map(c=>`<button class="${category===c?'active':''}" onclick="category='${c}';initCats();render()">${c}</button>`).join('')}
+function render(){let q=document.getElementById('search').value.toLowerCase();let list=products.filter(p=>(category==='Усі'||p.category===category)&&(`${p.name} ${p.category} ${p.seller||''}`).toLowerCase().includes(q));let s=document.getElementById('sort').value;if(s==='cheap')list.sort((a,b)=>a.price-b.price);if(s==='expensive')list.sort((a,b)=>b.price-a.price);document.getElementById('products').innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo" onclick="details(${p.id})">${p.image?`<img src="${esc(p.image)}" alt="" onerror="this.outerHTML='<div class=emoji>📦</div>'">`:`<div class="emoji">${p.emoji||'📦'}</div>`}</div><div class="info"><div class="tag">${esc(p.category)}</div><div class="name">${esc(p.name)}</div><div class="price">${money(p.price)}</div><div class="seller">Магазин: ${esc(p.seller||'Продавець')}</div><div class="actions"><button class="secondary" onclick="details(${p.id})">Деталі</button><button class="primary" onclick="addCart(${p.id})">У кошик</button></div></div></article>`).join(''):'<div class="empty">Товарів не знайдено. Спробуй інший запит.</div>';updateCount()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveStore(){let n=document.getElementById('storeName').value.trim(),seller=document.getElementById('sellerName').value.trim(),contact=document.getElementById('sellerContact').value.trim();if(!n||!seller||!contact){alert('Заповни назву магазину, ім’я та контакт.');return}store={name:n,seller,contact};persist();document.getElementById('storeStatus').textContent='Магазин «'+n+'» збережено на цьому пристрої.';renderMine()}
+function addProduct(){if(!store){alert('Спочатку створи магазин.');return}let name=pName.value.trim(),price=Number(pPrice.value),desc=pDesc.value.trim(),image=pImage.value.trim();if(!name||price<=0){alert('Вкажи назву товару та правильну ціну.');return}products.unshift({id:Date.now(),name,price,category:pCategory.value,desc,image,seller:store.name});persist();['pName','pPrice','pImage','pDesc'].forEach(id=>document.getElementById(id).value='');render();renderMine();alert('Товар опубліковано!')}
+function renderMine(){if(store){storeName.value=store.name;sellerName.value=store.seller;sellerContact.value=store.contact;storeStatus.textContent='Ваш магазин: '+store.name+' · контакт: '+store.contact}else storeStatus.textContent='Магазин ще не створено.';let mine=products.filter(p=>store&&p.seller===store.name);myProducts.innerHTML=mine.length?mine.map(p=>`<div class="rowline"><span><b>${esc(p.name)}</b><br><small>${money(p.price)}</small></span><button class="danger" onclick="deleteProduct(${p.id})">Видалити</button></div>`).join(''):'<p class="muted">Тут з’являться твої товари.</p>'}
+function deleteProduct(id){products=products.filter(p=>p.id!==id);cart=cart.filter(x=>x.id!==id);persist();render();renderMine();renderCart()}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});persist();updateCount();alert('Додано в кошик')}
+function updateCount(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}
+function renderCart(){let el=document.getElementById('cartItems');if(!cart.length){el.innerHTML='<div class="empty">Кошик поки порожній.</div>';return}let total=0;el.innerHTML=cart.map(x=>{let p=products.find(y=>y.id===x.id);if(!p)return '';total+=p.price*x.qty;return `<div class="rowline"><span><b>${esc(p.name)}</b><br><small>${money(p.price)} × ${x.qty}</small></span><span><b>${money(p.price*x.qty)}</b> <button class="secondary" onclick="changeQty(${p.id},-1)">−</button> <button class="secondary" onclick="changeQty(${p.id},1)">+</button></span></div>`}).join('')+`<h3>Разом: ${money(total)}</h3>`}
+function changeQty(id,d){let x=cart.find(y=>y.id===id);if(x)x.qty+=d;cart=cart.filter(y=>y.qty>0);persist();renderCart();updateCount()}
+function checkout(){if(!cart.length){checkoutStatus.textContent='Спочатку додай товар у кошик.';return}let name=buyerName.value.trim(),contact=buyerContact.value.trim(),delivery=buyerDelivery.value.trim();if(!name||!contact||!delivery){checkoutStatus.textContent='Заповни всі поля для замовлення.';return}let order={date:new Date().toLocaleString('uk-UA'),name,contact,delivery,items:cart.map(x=>({...x})),status:'Нове'};let orders=get('mh_orders',[]);orders.unshift(order);localStorage.setItem('mh_orders',JSON.stringify(orders));cart=[];persist();renderCart();updateCount();checkoutStatus.textContent='Демо-замовлення збережено на цьому пристрої. Реальна оплата та передача продавцю ще не підключені.'}
+function details(id){let p=products.find(x=>x.id===id);if(!p)return;dName.textContent=p.name;detailContent.innerHTML=`<div class="photo" style="border-radius:12px;margin-bottom:15px">${p.image?`<img src="${esc(p.image)}" alt="">`:`<div class="emoji">${p.emoji||'📦'}</div>`}</div><div class="tag">${esc(p.category)}</div><div class="price">${money(p.price)}</div><p>${esc(p.desc||'Опис не додано.')}</p><p class="seller">Продавець: ${esc(p.seller||'Продавець')}</p><button class="primary" onclick="addCart(${p.id});closeModal()">Додати в кошик</button>`;detailModal.classList.add('show')}
+function closeModal(){detailModal.classList.remove('show')}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')render()});
+initCats();render();renderMine();
 </script>
-</body>
-</html># Market
+</body></html>
